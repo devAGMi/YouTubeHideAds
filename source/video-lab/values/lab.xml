@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">YouTube Hide Ads Lab</string>
+    <string name="module_description">Video playback diagnostics. Enable only one YouTube Hide Ads module.</string>
+    <string name="lab_shorts">Shorts ads</string>
+    <string name="lab_shorts_detail">Remove sponsored Shorts independently of video tests</string>
+    <string name="lab_activation">Video ads · Activation</string>
+    <string name="lab_activation_detail">Test A. Suppress the ad activation call</string>
+    <string name="lab_layout">Video ads · Layout</string>
+    <string name="lab_layout_detail">Test B. Suppress the player ad layout call</string>
+    <string name="lab_trace">Playback diagnostics</string>
+    <string name="lab_trace_detail">Log hook decisions and the first 60 progress samples per process</string>
+</resources>

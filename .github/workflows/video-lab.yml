@@ -1,0 +1,32 @@
+name: YouTube Hide Ads Lab
+on:
+  push:
+    branches: ["diagnostic/video-preroll"]
+    paths:
+      - ".github/workflows/video-lab.yml"
+      - ".github/video-lab/**"
+      - "source/video-lab/**"
+      - "source/branding/**"
+      - "toolchains.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify inputs, compile XAX, sign and inspect APK
+        run: bash .github/video-lab/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YouTubeHideAds-Lab1
+          if-no-files-found: error
+          path: |
+            build/lab/YouTubeHideAds-Lab1.apk
+            build/lab/SHA256SUMS
