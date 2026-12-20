@@ -25,8 +25,8 @@ jobs:
         run: bash .github/video-lab/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: YouTubeHideAds-Lab2
+          name: YouTubeHideAds-Lab3
           if-no-files-found: error
           path: |
-            build/lab/YouTubeHideAds-Lab2.apk
+            build/lab/YouTubeHideAds-Lab3.apk
             build/lab/SHA256SUMS

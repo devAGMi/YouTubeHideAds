@@ -17,7 +17,7 @@ with ZipFile(sys.argv[1]) as base, ZipFile(sys.argv[2]) as lab:
     dex = lab.read("classes2.dex")
     assert dex != base.read("classes2.dex")
     for value in ("activation=pass", "activation=suppress", "layout=pass", "layout=suppress",
-                  "schedule=empty", "schedule=installed", "trigger count=", "lab_release", "lab2_activation", "lab_activation", "lab_layout", "lab_shorts", "lab_trace", " positionMs=",
+                  "schedule=empty", "schedule=installed", "schedule=scan", "schedule=pass", "schedule candidates=", "activation field=", "activation=fallback-pass", "trigger count=", "lab_release", "lab2_activation", "lab_activation", "lab_layout", "lab_shorts", "lab_trace", " positionMs=",
                   "YTHALab", "suppress_video_slot", "io.github.devagmi.ythavideolab"):
         assert value.encode() + b"\0" in dex, value
     for key in ("lab_activation", "lab_shorts", "lab_layout", "lab_trace"):
