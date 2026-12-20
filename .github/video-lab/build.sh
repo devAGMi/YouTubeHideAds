@@ -30,7 +30,7 @@ bt=$lab/android-16
 grep -F 'certificate SHA-256 digest: 1218cf622afdf8ecec0d46b7a13b6377013d865ec7dc86303098a27a065e4c0f' "$lab/upstream.txt"
 unzip -qjo "$lab/base.apk" 'lib/arm64-v8a/*.so' classes4.dex -d "$lab/inputs"
 AAPT2="$bt/aapt2" ANDROID_JAR="$lab/android-36/android.jar" bash .github/video-lab/resources.sh
-echo '16bc54b2ee992630d584c8baa1407f50092512cd9ad90de895f13becf4eb3be6  build/lab/branding.apk' | sha256sum -c -
+echo '22019c47a850e8cec2c67fd142fb844c8f1b6b041ae4da78f024a288916674ca  build/lab/branding.apk' | sha256sum -c -
 store=source/video-lab/diagnostic.xax
 "$lab/xaxc" verify "$store" "$lab/verify"
 "$lab/xaxc" build "$store" "$lab/raw.apk" "$lab/provenance" "$lab/branding.apk" "$lab"/inputs/*
@@ -42,11 +42,11 @@ export LAB_PASSWORD
 LAB_PASSWORD=$(openssl rand -hex 24)
 keytool -genkeypair -keystore "$priv/lab.p12" -storetype PKCS12 -storepass:env LAB_PASSWORD \
     -alias lab -keyalg RSA -keysize 3072 -validity 3650 -dname 'CN=YouTube Hide Ads Lab'
-apk=$lab/YouTubeHideAds-Lab1.apk
+apk=$lab/YouTubeHideAds-Lab2.apk
 "$bt/apksigner" sign --ks "$priv/lab.p12" --ks-pass env:LAB_PASSWORD --out "$apk" "$lab/aligned.apk"
 "$bt/apksigner" verify --verbose --print-certs "$apk"
 "$bt/zipalign" -c -P 16 4 "$apk"
 "$bt/aapt2" dump badging "$apk" > "$lab/badging"
-grep -F "package: name='io.github.devagmi.ythavideolab' versionCode='172' versionName='1.5.1-lab1'" "$lab/badging"
+grep -F "package: name='io.github.devagmi.ythavideolab' versionCode='173' versionName='1.5.1-lab2'" "$lab/badging"
 python3 .github/video-lab/check.py "$lab/base.apk" "$apk"
-(cd "$lab"; sha256sum YouTubeHideAds-Lab1.apk > SHA256SUMS)
+(cd "$lab"; sha256sum YouTubeHideAds-Lab2.apk > SHA256SUMS)

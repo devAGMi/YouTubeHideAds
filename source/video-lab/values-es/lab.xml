@@ -7,5 +7,7 @@
     <string name="lab_layout">Anuncios de vídeos · Diseño</string>
     <string name="lab_layout_detail">Prueba B. Omitir la llamada que prepara el anuncio en el reproductor</string>
     <string name="lab_trace">Diagnóstico de reproducción</string>
-    <string name="lab_trace_detail">Registrar las decisiones de ambos filtros y las primeras 60 muestras de progreso por proceso</string>
+    <string name="lab_trace_detail">Registrar las decisiones de ambos filtros y el progreso del reproductor</string>
+    <string name="lab_release">Liberar espera inicial</string>
+    <string name="lab_release_detail">Solo con Activación. Permite iniciar el vídeo sin esperar la programación del anuncio.</string>
 </resources>
